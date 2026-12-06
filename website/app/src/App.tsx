@@ -29,6 +29,7 @@ const linkClass = "text-primary underline underline-offset-4 dark:text-blue-400"
 const projects = [
   {
     name: "deew",
+    icon: "deew.svg",
     href: "https://github.com/pcrlnd/deew",
     description:
       "Dolby Encoding Engine wrapper. Makes DD/DDP/TrueHD encoding simple.",
@@ -37,6 +38,7 @@ const projects = [
   },
   {
     name: "pitchcompare",
+    icon: "pitchcompare.svg",
     href: "https://github.com/pcrlnd/pitchcompare",
     description:
       "Compare the pitch and speed of two audio tracks on an overlaid spectrogram.",
@@ -115,6 +117,15 @@ export default function App() {
                   href={p.href}
                   className="inline-flex w-fit items-center gap-2 font-semibold hover:underline hover:underline-offset-4"
                 >
+                  {p.icon && (
+                    <img
+                      src={p.icon}
+                      alt=""
+                      width={24}
+                      height={24}
+                      className="size-6 shrink-0"
+                    />
+                  )}
                   {p.name}
                   <ExternalLinkIcon className="size-3" aria-hidden="true" />
                 </ExternalLink>

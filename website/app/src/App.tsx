@@ -45,10 +45,12 @@ const projects = [
     tags: ["Rust", "GUI", "Audio"],
   },
   {
-    name: "nfopng",
-    href: "https://github.com/pcrlnd/nfopng",
-    description: "Render NFO files to PNG.",
-    tags: ["Python", "CLI"],
+    name: "audatown",
+    icon: "audatown.svg",
+    href: "https://github.com/pcrlnd/audatown",
+    description:
+      "Audacity 4 fork without the cloud integration, promotions, telemetry, update checks and crash reporting.",
+    tags: ["C++", "GUI", "Audio"],
   },
 ]
 

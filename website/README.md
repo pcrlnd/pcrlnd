@@ -22,6 +22,10 @@ This writes `../index.html` and the hashed files in `../assets/` (JS, CSS,
 fonts), and copies `app/public/*` next to them. Commit all of them together
 with the source.
 
+Pushing changes under `website/` to `main` deploys it to https://pcro.land/ via
+`.github/workflows/website.yaml`. The workflow publishes the committed build
+rather than building, so rebuild before committing.
+
 The page must be served over HTTP (e.g. `npm run preview`, or
 `python3 -m http.server` in `website/`); opening it from disk does not work.
 

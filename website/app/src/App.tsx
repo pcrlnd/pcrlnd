@@ -41,7 +41,7 @@ const projects = [
     icon: "hdsync.svg",
     href: "https://github.com/pcrlnd/hdsync",
     description:
-      "Compare the pitch and speed of two audio tracks on an overlaid spectrogram.",
+      "Sync a dub to the original: compare pitch and speed on an overlaid spectrogram, edit the dub and export it.",
     tags: ["Rust", "GUI", "Audio"],
   },
   {

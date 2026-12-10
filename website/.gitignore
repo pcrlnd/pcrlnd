@@ -1,2 +1,6 @@
 app/node_modules
 app/.venv
+
+# fetched from pcrlnd/hdsync at deploy time
+/hdsync-install
+/hdsync-install.ps1

@@ -1,0 +1,43 @@
+name: "hdsync install scripts"
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: hdsync-install
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Redeploy website if install scripts changed"
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          changed=0
+          for f in hdsync-install hdsync-install.ps1; do
+            curl -fsSL --retry 3 -o "$tmp/upstream-$f" "https://raw.githubusercontent.com/pcrlnd/hdsync/main/install/$f"
+            code="$(curl -sSL --retry 3 -o "$tmp/live-$f" -w '%{http_code}' "https://pcro.land/$f" || true)"
+            if [ "$code" != "200" ]; then
+              echo "$f: live copy unavailable (HTTP ${code:-none}), treating as changed"
+              changed=1
+            elif [ "$(sha256sum < "$tmp/upstream-$f")" != "$(sha256sum < "$tmp/live-$f")" ]; then
+              echo "$f: live copy differs from upstream"
+              changed=1
+            fi
+          done
+          if [ "$changed" = 1 ]; then
+            gh workflow run website.yaml --repo "$GITHUB_REPOSITORY" --ref main
+          else
+            echo "up to date"
+          fi

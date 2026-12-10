@@ -37,9 +37,9 @@ const projects = [
     extra: { label: "deew.app", href: "https://deew.app" },
   },
   {
-    name: "pitchcompare",
-    icon: "pitchcompare.svg",
-    href: "https://github.com/pcrlnd/pitchcompare",
+    name: "hdsync",
+    icon: "hdsync.svg",
+    href: "https://github.com/pcrlnd/hdsync",
     description:
       "Compare the pitch and speed of two audio tracks on an overlaid spectrogram.",
     tags: ["Rust", "GUI", "Audio"],
